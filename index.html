@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sonisphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>SONISPHERE</h1>
+        <p>Connecting sounds with the world</p>
+    </header>
+    <main>
+        <section id="night-sky">
+            <canvas id="connections"></canvas>
+
+        </section>
+        <section id="message-input-section">
+            <input type="text" id="message-input" placeholder="Enter your message.." maxlength="250">
+            <input type = "text" id="username-input" placeholder="Enter your name.." maxlength="40">
+
+        </section>
+        <section id ="controls">
+            <button type="button" id ="send-button">Add Star</button>
+            <input type="file" id="file-input" accept="audio/*">
+            <audio id="audio" controls></audio>
+
+        </section>
+    </main>
+    <section id="message-panel" hidden>
+        <h2 id ="star-name"></h2>
+        <p id="star-message"></p>
+        <button type="button" id="close-panel">Close</button>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
