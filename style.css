@@ -1,3 +1,5 @@
+/* reference has been used for palette from my own previous project of constellation */
+
 body {
     background: radial-gradient(
     ellipse at bottom,
@@ -64,7 +66,7 @@ audio{
     color: violet;
     text-shadow: 0 0 10px violet;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.005s linear;
     background: transparent;
     border:none;
     padding:0;
@@ -115,4 +117,5 @@ audio{
     border-radius: 5px;
     z-index: 10;
     bottom: 20px;
+    position: fixed;
 }

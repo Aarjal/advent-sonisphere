@@ -55,7 +55,9 @@ sendButton.addEventListener("click", function () {
     stars.push(star);
     showStar(star);
     drawConnections();
-    window.addEventListener("resize", drawConnections);
+    window.addEventListener("resize", function() {
+    drawConnections();
+        });
     localStorage.setItem("sonisphere-stars", JSON.stringify(stars));
 
     usernameInput.value = "";
@@ -92,12 +94,12 @@ stars.forEach(function(star) {
 });
 
 
-function drawConnections() {
+function drawConnections(intensity = 0) {
     canvas.width = sky.clientWidth;
     canvas.height = sky.clientHeight;
 
-    ctx.strokeStyle = "rgba(218, 211, 127, 0.4)";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(238, 130, 238, ${0.2 + intensity * 0.8})`;
+    ctx.lineWidth = 1 + intensity * 2;
 
     ctx.beginPath();
 
@@ -115,3 +117,54 @@ function drawConnections() {
     ctx.stroke();
 }
 
+file.onchange = () => {
+    if (!file.files.length) return;
+    audio.src = URL.createObjectURL(file.files[0]);
+};
+let audioCtx;
+let analyzer;
+let data;
+audio.onplay = () => {
+    if (!audioCtx) {
+        audioCtx = new AudioContext();
+
+        const source = audioCtx.createMediaElementSource(audio);
+        analyzer = audioCtx.createAnalyser();
+
+        source.connect(analyzer);
+        analyzer.connect(audioCtx.destination);
+
+        analyzer.fftSize = 128;
+        analyzer.smoothingTimeConstant = 0.4;
+
+        data = new Uint8Array(analyzer.frequencyBinCount);
+        animateStars();
+    }
+
+    audioCtx.resume();
+};
+
+function animateStars() {
+    analyzer.getByteFrequencyData(data);
+
+    const dots = document.querySelectorAll(".star");
+
+    dots.forEach(function(dot, i) {
+        const intensity = data[(i * 3) % data.length] / 255;
+const scale = 1 + intensity * intensity * 8;
+const glow = 5 + intensity * 40;
+
+        dot.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        dot.style.textShadow = `0 0 ${glow}px violet`;
+    });
+    let total = 0;
+
+    for (let i = 0; i < 16; i++) {
+        total += data[i];
+    }
+
+    const intensity = total / (16 * 255);
+
+    drawConnections(intensity);
+    requestAnimationFrame(animateStars);
+}
